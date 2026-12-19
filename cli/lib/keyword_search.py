@@ -1,4 +1,5 @@
 from .search_util import DEFAULT_SEARCH_LIMIT, Movie, load_movies
+import string
 
 
 def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]:
@@ -16,4 +17,5 @@ def search_command(query: str, limit: int = DEFAULT_SEARCH_LIMIT) -> list[Movie]
 
 def preprocess_text(text: str) -> str:
     text = text.lower()
+    text = text.translate(str.maketrans("", "", string.punctuation))
     return text
