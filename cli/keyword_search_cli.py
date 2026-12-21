@@ -1,12 +1,12 @@
 import argparse
 
 from lib.keyword_search import (
+    bm25_idf_command,
     build_command,
     idf_command,
     search_command,
     tf_command,
     tfidf_command,
-    bm25_idf_command,
 )
 
 
