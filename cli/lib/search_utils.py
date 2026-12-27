@@ -17,6 +17,8 @@ class SearchResult(TypedDict):
     metadata: dict[str, Any]
 
 
+DEFAULT_ALPHA = 0.5
+
 DEFAULT_SEARCH_LIMIT = 5
 DOCUMENT_PREVIEW_LENGTH = 100
 SCORE_PRECISION = 3
