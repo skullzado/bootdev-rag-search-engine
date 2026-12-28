@@ -246,7 +246,7 @@ def weighted_search_command(
 def rrf_search_command(
     query: str,
     k: int = RRF_K,
-    enhance: Literal["spell", "rewrite"] | None = None,
+    enhance: Literal["spell", "rewrite", "expand"] | None = None,
     limit: int = DEFAULT_SEARCH_LIMIT,
 ) -> RRFSearchCommandResult:
     movies = load_movies()
