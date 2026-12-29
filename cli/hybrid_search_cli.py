@@ -49,6 +49,9 @@ def main() -> None:
         help="Query enhancement method",
     )
     rrf_parser.add_argument(
+        "--rerank-method", type=str, choices=["individual"], help="Re-ranking method"
+    )
+    rrf_parser.add_argument(
         "--limit", type=int, default=5, help="Number of results to return (default=5)"
     )
 
@@ -79,7 +82,9 @@ def main() -> None:
                 print(f"   {res['document'][:100]}...")
                 print()
         case "rrf-search":
-            result = rrf_search_command(args.query, args.k, args.enhance, args.limit)
+            result = rrf_search_command(
+                args.query, args.k, args.enhance, args.rerank_method, args.limit
+            )
 
             if result["enhanced_query"]:
                 print(

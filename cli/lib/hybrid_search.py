@@ -247,6 +247,7 @@ def rrf_search_command(
     query: str,
     k: int = RRF_K,
     enhance: Literal["spell", "rewrite", "expand"] | None = None,
+    rerank: Literal["individual"] | None = None,
     limit: int = DEFAULT_SEARCH_LIMIT,
 ) -> RRFSearchCommandResult:
     movies = load_movies()
