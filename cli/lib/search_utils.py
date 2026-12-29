@@ -17,6 +17,15 @@ class SearchResult(TypedDict):
     metadata: dict[str, Any]
 
 
+class GoldenTestCase(TypedDict):
+    query: str
+    relevant_docs: list[str]
+
+
+class GoldenDataset(TypedDict):
+    test_cases: list[GoldenTestCase]
+
+
 DEFAULT_ALPHA = 0.5
 RRF_K = 60
 SEARCH_MULTIPLIER = 5
@@ -31,6 +40,7 @@ BM25_B = 0.75
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
 DATA_PATH = os.path.join(PROJECT_ROOT, "data", "movies.json")
 STOPWORDS_PATH = os.path.join(PROJECT_ROOT, "data", "stopwords.txt")
+GOLDEN_DATASET_PATH = os.path.join(PROJECT_ROOT, "data", "golden_dataset.json")
 
 CACHE_DIR = os.path.join(PROJECT_ROOT, "cache")
 
@@ -43,7 +53,7 @@ CHUNK_EMBEDDINGS_PATH = os.path.join(CACHE_DIR, "chunk_embeddings.npy")
 CHUNK_METADATA_PATH = os.path.join(CACHE_DIR, "chunk_metadata.json")
 
 
-def load_movies():
+def load_movies() -> list[Movie]:
     with open(DATA_PATH, "r") as f:
         data = json.load(f)
     return data["movies"]
@@ -71,3 +81,8 @@ def format_search_result(
         "score": round(score, SCORE_PRECISION),
         "metadata": metadata if metadata else {},
     }
+
+
+def load_golden_dataset() -> GoldenDataset:
+    with open(GOLDEN_DATASET_PATH, "r") as f:
+        return json.load(f)
